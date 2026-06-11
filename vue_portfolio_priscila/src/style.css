@@ -1,0 +1,60 @@
+/* 1. FUENTE GLOBAL DEL EXAMEN */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* 2. VARIABLES CRÓMATICAS DE LA PALETA (Colores Oficiales) */
+:root {
+  --bi-pink: #D60270;    /* Rosa oficial para acentos dinámicos */
+  --bi-purple: #9B4F96;  /* Morado de transición */
+  --bi-blue: #0038A8;    /* Azul base para elementos de confianza y estructura */
+  
+  /* Fondos suavizados con opacidad muy baja (98% blanco, 2% color) para mantener el profesionalismo */
+  --bg-soft-gradient: linear-gradient(135deg, rgba(214, 2, 112, 0.03), rgba(155, 79, 150, 0.03), rgba(0, 56, 168, 0.03));
+  
+  /* El degradado insignia del sitio: balanceado a 45 grados */
+  --bi-linear-gradient: linear-gradient(45deg, var(--bi-blue), var(--bi-purple), var(--bi-pink));
+  
+  /* Tipografía oscura y legible */
+  --text-dark: #12091f;
+}
+
+/* 3. REGLAS CORE */
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #ffffff;
+  color: var(--text-dark);
+}
+
+/* 4. UTILERÍAS DE CLASES PERSONALIZADAS */
+.text-bi-gradient {
+  /* Truco de CSS Avanzado: Aplica el degradado directamente al texto */
+  background: var(--bi-linear-gradient);
+  background-clip: text;
+  display: inline-block;
+}
+
+.bg-bi-gradient {
+  /* Fondo con el gradiente completo para secciones oscuras controladas */
+  background: var(--bi-linear-gradient) !important;
+}
+
+.bi-line-decorator {
+  /* Sustituye las líneas sólidas por una barra con el degradado sutil */
+  width: 60px;
+  height: 4px;
+  background: var(--bi-linear-gradient);
+  border-radius: 10px;
+}
+
+/* 5. COMPONENTES: BOTÓN PERSONALIZADO */
+.btn-bi {
+  background: var(--bi-linear-gradient);
+  color: #ffffff;
+  border: none;
+  transition: opacity 0.3s ease, transform 0.2s ease;
+}
+
+.btn-bi:hover {
+  opacity: 0.9;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
